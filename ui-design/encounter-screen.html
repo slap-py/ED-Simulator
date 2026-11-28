@@ -1,0 +1,397 @@
+<div id="ed-encounter-preview">
+  <header class="enc-header">
+    <div class="enc-brand"><span class="enc-mark"><i data-lucide="activity" aria-hidden="true"></i></span><span>ED Encounter Simulator</span></div>
+    <div class="enc-clock" aria-label="Simulation clock">
+      <strong class="enc-time" data-time>00:04:18</strong>
+      <div class="enc-speeds" role="group" aria-label="Simulation speed">
+        <button type="button" aria-pressed="true">1×</button><button type="button" aria-pressed="false">2×</button><button type="button" aria-pressed="false">5×</button><button type="button" aria-pressed="false">10×</button>
+      </div>
+      <button type="button" class="enc-button enc-primary" data-clock-toggle>Resume</button>
+    </div>
+    <div class="enc-header-actions">
+      <button type="button" class="enc-button" data-open="library"><i data-lucide="book-open" aria-hidden="true"></i>Library</button>
+      <button type="button" class="enc-button" data-open="disposition">Disposition <span aria-hidden="true">↗</span></button>
+    </div>
+  </header>
+
+  <main class="enc-main">
+    <div class="enc-notice" aria-live="polite"><span class="enc-dot"></span><strong data-clock-state>Paused</strong><span data-clock-reason>Browsing actions</span></div>
+    <section class="enc-overview" aria-label="Patient overview and monitor">
+      <div class="enc-patient">
+        <div class="enc-eyebrow">Patient overview</div>
+        <h1>Shortness of breath</h1>
+        <p class="enc-demographics">Nora Patel <span>·</span> 39 years <span>·</span> Female</p>
+        <div class="enc-observation">
+          <span class="enc-muted">Initial observation</span>
+          <p>Sitting upright and leaning forward. Speaking in short phrases.</p>
+        </div>
+      </div>
+      <div class="enc-monitor">
+        <div class="enc-monitor-head"><strong>Vitals monitor</strong><span><span class="enc-monitor-dot"></span> ECG and pulse ox attached</span></div>
+        <div class="enc-vitals">
+          <div><span>Heart rate</span><strong>108 <small>bpm</small></strong><span>Continuous</span></div>
+          <div><span>SpO₂</span><strong>94<small>%</small></strong><span>Continuous</span></div>
+          <div><span>Blood pressure</span><strong>132/78</strong><span>At 00:01:10 · mmHg</span></div>
+          <div><span>Resp. rate</span><strong>26 <small>/min</small></strong><span>At 00:01:10</span></div>
+          <div><span>Temperature</span><strong>37.0<small> °C</small></strong><span>At 00:01:10</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="enc-work" aria-label="Actions and activity">
+      <div class="enc-actions">
+        <div class="enc-tabs" role="group" aria-label="Action categories">
+          <button type="button" data-tab="Assess" aria-pressed="true">Assess</button>
+          <button type="button" data-tab="Order tests" aria-pressed="false">Order tests</button>
+          <button type="button" data-tab="Treat" aria-pressed="false">Treat</button>
+        </div>
+        <div class="enc-action-body">
+          <div class="enc-groups" role="group" aria-label="Action groups" data-groups></div>
+          <div class="enc-action-list">
+            <h2 data-group-heading>Examine</h2>
+            <div class="enc-options" role="group" aria-label="Available actions" data-options></div>
+          </div>
+        </div>
+      </div>
+      <aside class="enc-activity">
+        <h2>Encounter activity</h2>
+        <div class="enc-activity-block">
+          <span>Bedside slot</span><strong data-bedside-status>Available</strong>
+        </div>
+        <div class="enc-activity-block">
+          <span>Delegated tasks</span>
+          <div class="enc-task"><strong>Chest X-ray</strong><span>In progress</span></div>
+          <div class="enc-task" data-extra-task hidden><strong></strong><span>Queued</span></div>
+        </div>
+        <div class="enc-activity-block">
+          <span>Active support</span>
+          <div class="enc-task"><strong>Oxygen · Nasal cannula</strong><button type="button" class="enc-text-button" data-open="support" data-support-action>Adjust</button></div>
+          <span class="enc-muted" data-support-rate>2 L/min</span>
+        </div>
+      </aside>
+    </section>
+
+    <section class="enc-record" aria-labelledby="enc-record-title">
+      <div class="enc-record-head"><h2 id="enc-record-title">Clinical record</h2><span class="enc-muted">Latest first</span></div>
+      <div class="enc-record-rows" data-record aria-live="polite">
+        <div class="enc-record-row"><time>00:03:42</time><span class="enc-type">Lab result</span><strong>CBC with differential</strong><button class="enc-text-button" type="button" data-open="result">View results</button></div>
+        <div class="enc-record-row"><time>00:02:40</time><span class="enc-type">Order</span><strong>Chest X-ray requested</strong><span>In progress</span></div>
+        <div class="enc-record-row"><time>00:02:05</time><span class="enc-type">Treatment</span><strong>Oxygen started by nasal cannula</strong><span>2 L/min</span></div>
+        <div class="enc-record-row"><time>00:01:10</time><span class="enc-type">Vitals</span><strong>Basic vitals recorded</strong><span>Spot measurement</span></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="enc-dialog" aria-labelledby="enc-dialog-heading">
+    <div class="enc-dialog-head"><h2 id="enc-dialog-heading"></h2><button class="enc-button" type="button" data-close aria-label="Close panel">Close</button></div>
+    <div data-dialog-content></div>
+  </dialog>
+</div>
+
+<style>
+  #ed-encounter-preview {
+    color-scheme: light dark;
+    --enc-bg: light-dark(#f0f4f8, #0e1821);
+    --enc-paper: light-dark(#ffffff, #16232f);
+    --enc-subtle: light-dark(#f6f8fb, #1b2b39);
+    --enc-edge: light-dark(#dbe3ed, #324352);
+    --enc-ink: light-dark(#182d42, #edf3f8);
+    --enc-muted: light-dark(#53697d, #b0c2d1);
+    --enc-accent: light-dark(#245891, #a4ccf8);
+    --enc-accent-fill: light-dark(#eaf2fc, #243b56);
+    --enc-accent-solid: light-dark(#245891, #8dbdf4);
+    --enc-accent-text: light-dark(#ffffff, #122840);
+    --enc-monitor: light-dark(#15283b, #101e2e);
+    --enc-screen-ink: #f2f7fb;
+    --enc-screen-muted: #bacbd9;
+    --enc-screen-edge: #3b5268;
+    --enc-live: #8ce1ca;
+    --enc-pause: light-dark(#a35a20, #f6b875);
+    --enc-running: light-dark(#216758, #8ce1ca);
+    background: var(--enc-bg);
+    color: var(--enc-ink);
+    font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  #ed-encounter-preview *, #ed-encounter-preview *::before, #ed-encounter-preview *::after { box-sizing: border-box; }
+  #ed-encounter-preview [hidden] { display: none !important; }
+  #ed-encounter-preview h1, #ed-encounter-preview h2, #ed-encounter-preview p { margin: 0; }
+  #ed-encounter-preview h1 { font-size: clamp(22px, 3vw, 30px); letter-spacing: -.045em; line-height: 1.1; }
+  #ed-encounter-preview h2 { font-size: 15px; line-height: 1.25; letter-spacing: -.015em; }
+  #ed-encounter-preview button, #ed-encounter-preview input, #ed-encounter-preview select { font: inherit; }
+  #ed-encounter-preview button { cursor: pointer; }
+  #ed-encounter-preview button:focus-visible, #ed-encounter-preview input:focus-visible, #ed-encounter-preview select:focus-visible { outline: 2px solid var(--enc-accent); outline-offset: 2px; }
+  #ed-encounter-preview .enc-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 16px; padding: 12px 18px; background: var(--enc-paper); border-bottom: 1px solid var(--enc-edge); }
+  #ed-encounter-preview .enc-brand, #ed-encounter-preview .enc-clock, #ed-encounter-preview .enc-header-actions, #ed-encounter-preview .enc-button { display: flex; align-items: center; gap: 8px; }
+  #ed-encounter-preview .enc-brand { font-weight: 700; white-space: nowrap; }
+  #ed-encounter-preview .enc-mark { display: grid; place-items: center; width: 30px; height: 30px; background: var(--enc-accent-fill); color: var(--enc-accent); border-radius: 7px; }
+  #ed-encounter-preview .enc-mark svg, #ed-encounter-preview .enc-button svg { width: 15px; height: 15px; }
+  #ed-encounter-preview .enc-time { font-size: 16px; font-variant-numeric: tabular-nums; }
+  #ed-encounter-preview .enc-speeds { display: flex; gap: 1px; border: 1px solid var(--enc-edge); border-radius: 7px; background: var(--enc-subtle); padding: 2px; }
+  #ed-encounter-preview .enc-speeds button { min-width: 31px; padding: 3px 4px; color: var(--enc-muted); background: transparent; border: 0; border-radius: 4px; }
+  #ed-encounter-preview .enc-speeds [aria-pressed="true"] { background: var(--enc-accent-fill); color: var(--enc-accent); font-weight: 700; }
+  #ed-encounter-preview .enc-button { justify-content: center; min-height: 33px; padding: 6px 10px; background: var(--enc-paper); color: var(--enc-ink); border: 1px solid var(--enc-edge); border-radius: 7px; font-weight: 600; white-space: nowrap; }
+  #ed-encounter-preview .enc-button:hover { background: var(--enc-accent-fill); }
+  #ed-encounter-preview .enc-primary, #ed-encounter-preview .enc-primary:hover { background: var(--enc-accent-solid); color: var(--enc-accent-text); border-color: var(--enc-accent-solid); }
+  #ed-encounter-preview .enc-main { display: grid; gap: 12px; padding: 10px 18px 18px; }
+  #ed-encounter-preview .enc-notice { display: flex; align-items: center; gap: 7px; min-height: 21px; color: var(--enc-muted); }
+  #ed-encounter-preview .enc-notice strong { color: var(--enc-pause); }
+  #ed-encounter-preview .enc-notice[data-running="true"] strong { color: var(--enc-running); }
+  #ed-encounter-preview .enc-dot, #ed-encounter-preview .enc-monitor-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--enc-pause); }
+  #ed-encounter-preview .enc-notice[data-running="true"] .enc-dot { background: var(--enc-running); }
+  #ed-encounter-preview .enc-overview { display: grid; grid-template-columns: minmax(215px, .95fr) minmax(0, 2fr); gap: 12px; }
+  #ed-encounter-preview .enc-patient, #ed-encounter-preview .enc-actions, #ed-encounter-preview .enc-activity, #ed-encounter-preview .enc-record { min-width: 0; background: var(--enc-paper); border: 1px solid var(--enc-edge); border-radius: 10px; }
+  #ed-encounter-preview .enc-patient { padding: 14px; display: grid; gap: 7px; align-content: start; }
+  #ed-encounter-preview .enc-eyebrow { color: var(--enc-muted); font-weight: 600; }
+  #ed-encounter-preview .enc-demographics { font-weight: 600; }
+  #ed-encounter-preview .enc-demographics span { color: var(--enc-muted); padding: 0 2px; }
+  #ed-encounter-preview .enc-observation { margin-top: 1px; padding-top: 8px; border-top: 1px solid var(--enc-edge); }
+  #ed-encounter-preview .enc-muted { color: var(--enc-muted); }
+  #ed-encounter-preview .enc-monitor { min-width: 0; background: var(--enc-monitor); color: var(--enc-screen-ink); border-radius: 10px; padding: 14px; }
+  #ed-encounter-preview .enc-monitor-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 5px 10px; }
+  #ed-encounter-preview .enc-monitor-head span, #ed-encounter-preview .enc-vitals span { color: var(--enc-screen-muted); font-size: 11.5px; }
+  #ed-encounter-preview .enc-monitor-dot { background: var(--enc-live); margin-right: 4px; vertical-align: 1px; }
+  #ed-encounter-preview .enc-vitals { display: grid; grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)); gap: 10px 8px; margin-top: 14px; }
+  #ed-encounter-preview .enc-vitals > div { display: grid; gap: 2px; align-content: start; border-top: 1px solid var(--enc-screen-edge); padding-top: 7px; }
+  #ed-encounter-preview .enc-vitals strong { font-size: clamp(19px, 2.45vw, 29px); font-variant-numeric: tabular-nums; letter-spacing: -.045em; white-space: nowrap; line-height: 1.2; }
+  #ed-encounter-preview .enc-vitals small { color: var(--enc-screen-muted); font-size: 11px; letter-spacing: 0; font-weight: 400; }
+  #ed-encounter-preview .enc-work { display: grid; grid-template-columns: minmax(0, 2.65fr) minmax(205px, 1fr); gap: 12px; }
+  #ed-encounter-preview .enc-tabs, #ed-encounter-preview .enc-record-head { display: flex; gap: 4px; align-items: center; border-bottom: 1px solid var(--enc-edge); padding: 5px 11px 0; }
+  #ed-encounter-preview .enc-tabs button { padding: 8px 11px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--enc-muted); font-weight: 650; }
+  #ed-encounter-preview .enc-tabs button[aria-pressed="true"] { color: var(--enc-accent); border-bottom-color: var(--enc-accent); }
+  #ed-encounter-preview .enc-action-body { display: grid; grid-template-columns: minmax(124px, 1fr) minmax(0, 2.85fr); }
+  #ed-encounter-preview .enc-groups { display: grid; align-content: start; gap: 3px; padding: 10px; border-right: 1px solid var(--enc-edge); }
+  #ed-encounter-preview .enc-groups button, #ed-encounter-preview .enc-options button { text-align: left; color: var(--enc-ink); background: transparent; border: 1px solid transparent; border-radius: 6px; padding: 6px 8px; }
+  #ed-encounter-preview .enc-groups button[aria-pressed="true"], #ed-encounter-preview .enc-groups button:hover { background: var(--enc-accent-fill); color: var(--enc-accent); }
+  #ed-encounter-preview .enc-action-list { padding: 12px; }
+  #ed-encounter-preview .enc-options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; margin-top: 9px; }
+  #ed-encounter-preview .enc-options button { display: flex; align-items: center; justify-content: space-between; gap: 5px; border-color: var(--enc-edge); background: var(--enc-subtle); min-height: 34px; }
+  #ed-encounter-preview .enc-options button:hover { border-color: var(--enc-accent); }
+  #ed-encounter-preview .enc-options button span:last-child { color: var(--enc-accent); }
+  #ed-encounter-preview .enc-activity { padding: 12px; }
+  #ed-encounter-preview .enc-activity-block { display: grid; gap: 3px; padding: 7px 0; border-bottom: 1px solid var(--enc-edge); }
+  #ed-encounter-preview .enc-activity-block:last-child { padding-bottom: 0; border-bottom: 0; }
+  #ed-encounter-preview .enc-activity-block > span, #ed-encounter-preview .enc-task > span { color: var(--enc-muted); }
+  #ed-encounter-preview .enc-task { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 2px 7px; }
+  #ed-encounter-preview .enc-text-button { padding: 1px 0; border: 0; background: transparent; color: var(--enc-accent); text-align: left; font-weight: 650; }
+  #ed-encounter-preview .enc-text-button:hover { text-decoration: underline; }
+  #ed-encounter-preview .enc-record-head { justify-content: space-between; padding: 10px 12px; }
+  #ed-encounter-preview .enc-record-rows { padding: 0 12px; }
+  #ed-encounter-preview .enc-record-row { display: grid; grid-template-columns: 70px 84px minmax(115px, 1fr) minmax(100px, auto); gap: 4px 9px; align-items: center; min-height: 33px; padding: 4px 0; border-bottom: 1px solid var(--enc-edge); }
+  #ed-encounter-preview .enc-record-row:last-child { border-bottom: 0; }
+  #ed-encounter-preview .enc-record-row time, #ed-encounter-preview .enc-record-row span { color: var(--enc-muted); }
+  #ed-encounter-preview .enc-record-row time { font-variant-numeric: tabular-nums; }
+  #ed-encounter-preview .enc-dialog { color: var(--enc-ink); background: var(--enc-paper); border: 1px solid var(--enc-edge); border-radius: 10px; width: min(460px, calc(100% - 24px)); max-height: calc(100% - 24px); padding: 16px; }
+  #ed-encounter-preview .enc-dialog::backdrop { background: #0c1a2a73; }
+  #ed-encounter-preview .enc-dialog-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+  #ed-encounter-preview .enc-dialog-content, #ed-encounter-preview .enc-field { display: grid; gap: 8px; }
+  #ed-encounter-preview .enc-dialog input, #ed-encounter-preview .enc-dialog select { width: 100%; min-width: 0; min-height: 34px; padding: 5px 8px; border: 1px solid var(--enc-edge); border-radius: 6px; background: var(--enc-subtle); color: var(--enc-ink); }
+  #ed-encounter-preview .enc-dialog-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+  #ed-encounter-preview .enc-dialog table { border-collapse: collapse; width: 100%; text-align: left; }
+  #ed-encounter-preview .enc-dialog th, #ed-encounter-preview .enc-dialog td { padding: 5px 5px 5px 0; border-bottom: 1px solid var(--enc-edge); }
+  @media(max-width: 700px) {
+    #ed-encounter-preview .enc-overview { grid-template-columns: 1fr; }
+    #ed-encounter-preview .enc-vitals { grid-template-columns: repeat(auto-fit, minmax(76px,1fr)); }
+    #ed-encounter-preview .enc-work { grid-template-columns: minmax(0,1fr) minmax(165px,.55fr); }
+    #ed-encounter-preview .enc-action-body { grid-template-columns: 1fr; }
+    #ed-encounter-preview .enc-groups { display: flex; flex-wrap: wrap; border-right: 0; border-bottom: 1px solid var(--enc-edge); padding: 5px 8px; }
+  }
+  @media(max-width: 490px) {
+    #ed-encounter-preview .enc-header, #ed-encounter-preview .enc-main { padding-left: 10px; padding-right: 10px; }
+    #ed-encounter-preview .enc-work { grid-template-columns: 1fr; }
+    #ed-encounter-preview .enc-record-row { grid-template-columns: 65px 1fr; }
+    #ed-encounter-preview .enc-record-row > :nth-child(3) { grid-column: 2; }
+    #ed-encounter-preview .enc-record-row > :nth-child(4) { grid-column: 2; }
+  }
+</style>
+
+<script>
+  (() => {
+    const root = document.getElementById('ed-encounter-preview');
+    const at = selector => root.querySelector(selector);
+    const all = selector => [...root.querySelectorAll(selector)];
+    const groups = at('[data-groups]');
+    const options = at('[data-options]');
+    const dialog = at('dialog');
+    const content = at('[data-dialog-content]');
+    const notice = at('.enc-notice');
+    const menu = {
+      Assess: {
+        Examine: ['General appearance', 'Check airway', 'Observe breathing', 'Check circulation', 'Listen to breath sounds', 'Assess alertness'],
+        'Speak to patient': ['What brought you in?', 'When did this start?', 'What makes it worse?', 'Have you taken anything?', 'Do you have any allergies?'],
+        Vitals: ['Basic vitals', 'Finger-stick glucose', 'Capillary refill', 'Glasgow Coma Scale'],
+        Monitoring: ['Attach ECG monitor', 'Attach pulse oximeter', 'Attach capnography']
+      },
+      'Order tests': {
+        Labs: ['CBC with differential', 'Basic metabolic panel', 'Venous blood gas', 'Serum iron', 'Ferritin'],
+        Imaging: ['Chest X-ray', 'Noncontrast head CT', 'Formal ultrasound', 'Focused bedside ultrasound'],
+        Cardiac: ['12-lead ECG', 'High-sensitivity troponin']
+      },
+      Treat: {
+        'Airway and breathing': ['Adjust oxygen', 'Suction airway', 'Bag-mask ventilation', 'Start noninvasive ventilation'],
+        Circulation: ['Place peripheral IV', 'Give IV fluid bolus', 'Apply direct pressure'],
+        Medications: ['Albuterol', 'Acetaminophen', 'Ondansetron'],
+        Procedures: ['Irrigate wound', 'Apply splint', 'Joint aspiration'],
+        'Supportive care': ['Reposition patient', 'Offer oral fluids', 'Oral intake trial', 'Observe and reassess']
+      }
+    };
+    let currentTab = 'Assess';
+    let currentGroup = 'Examine';
+    let running = false;
+    let reason = 'Browsing actions';
+    let previousClock = null;
+    let preference = null;
+    let activePanel = '';
+    let pendingAction = '';
+
+    function setClock(nextRunning, nextReason = '') {
+      running = nextRunning;
+      reason = nextReason;
+      notice.dataset.running = String(running);
+      at('[data-clock-state]').textContent = running ? 'Running' : 'Paused';
+      at('[data-clock-reason]').textContent = running ? '' : reason;
+      at('[data-clock-toggle]').textContent = running ? 'Pause' : 'Resume';
+    }
+
+    function showMenu() {
+      groups.replaceChildren();
+      Object.keys(menu[currentTab]).forEach(group => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = group;
+        button.dataset.group = group;
+        button.setAttribute('aria-pressed', String(group === currentGroup));
+        groups.append(button);
+      });
+      at('[data-group-heading]').textContent = currentGroup;
+      options.replaceChildren();
+      menu[currentTab][currentGroup].forEach(action => {
+        const button = document.createElement('button');
+        const icon = document.createElement('span');
+        button.type = 'button';
+        button.dataset.action = action;
+        icon.textContent = '›';
+        icon.setAttribute('aria-hidden', 'true');
+        button.append(action, icon);
+        options.append(button);
+      });
+    }
+
+    function openPanel(panel, title, markup) {
+      activePanel = panel;
+      at('#enc-dialog-heading').textContent = title;
+      content.innerHTML = markup;
+      if (!dialog.open) dialog.showModal();
+    }
+
+    function inspect(panel) {
+      if (panel === 'library') {
+        previousClock = { running, reason };
+        setClock(false, 'Library open');
+        openPanel(panel, 'Reference library', '<div class="enc-dialog-content"><label class="enc-field">Search conditions, symptoms, tests, or medications<input type="search" data-library-search placeholder="For example, wheezing"></label><div class="enc-dialog-content" data-library-results><p>Asthma exacerbation · Condition</p><p>Albuterol · Medication</p><p>Serum iron · Test</p></div></div>');
+      }
+      if (panel === 'result') {
+        setClock(false, 'Reviewing findings');
+        openPanel(panel, 'CBC with differential', '<div class="enc-dialog-content"><p class="enc-muted">Collected 00:02:12 · Resulted 00:03:42</p><table><thead><tr><th scope="col">Measurement</th><th scope="col">Result</th><th scope="col">Reference</th></tr></thead><tbody><tr><td>White blood cells</td><td>8.1 × 10³/µL</td><td>4.0–11.0</td></tr><tr><td>Hemoglobin</td><td>13.2 g/dL</td><td>12.0–16.0</td></tr><tr><td>Platelets</td><td>248 × 10³/µL</td><td>150–450</td></tr></tbody></table></div>');
+      }
+      if (panel === 'disposition') {
+        setClock(false, 'Choosing disposition');
+        openPanel(panel, 'Disposition', '<div class="enc-dialog-content"><label class="enc-field">Working diagnosis<input type="text" placeholder="Enter a working diagnosis"></label><label class="enc-field">Disposition<select><option value="">Select a disposition</option><option>Discharge</option><option>Admit to ward</option><option>Admit to ICU</option><option>Transfer</option></select></label></div>');
+      }
+      if (panel === 'support') {
+        setClock(false, 'Reviewing ongoing support');
+        openPanel(panel, 'Oxygen support', '<div class="enc-dialog-content"><label class="enc-field">Flow (L/min)<input data-oxygen-flow type="number" min="0.5" step="any" value="' + (parseFloat(at('[data-support-rate]').textContent) || 2) + '"></label><div class="enc-dialog-buttons"><button class="enc-button enc-primary" type="button" data-apply-oxygen>Apply setting</button><button class="enc-button" type="button" data-stop-oxygen>Stop oxygen</button></div></div>');
+      }
+    }
+
+    function queueAction(action, resume) {
+      const delegated = currentTab === 'Order tests' && action !== 'Focused bedside ultrasound';
+      if (delegated) {
+        const task = at('[data-extra-task]');
+        task.hidden = false;
+        task.firstElementChild.textContent = action;
+        task.lastElementChild.textContent = resume ? 'In progress' : 'Queued';
+      } else {
+        at('[data-bedside-status]').textContent = resume ? 'In progress · ' + action : 'Queued · ' + action;
+      }
+      setClock(resume, 'Action queued');
+    }
+
+    root.addEventListener('click', event => {
+      const button = event.target.closest('button');
+      if (!button || !root.contains(button)) return;
+      if (button.closest('.enc-speeds')) {
+        all('.enc-speeds button').forEach(speed => speed.setAttribute('aria-pressed', String(speed === button)));
+      } else if (button.matches('[data-clock-toggle]')) {
+        setClock(!running, 'Manually paused');
+      } else if (button.dataset.tab) {
+        currentTab = button.dataset.tab;
+        currentGroup = Object.keys(menu[currentTab])[0];
+        all('[data-tab]').forEach(tab => tab.setAttribute('aria-pressed', String(tab === button)));
+        setClock(false, 'Browsing actions');
+        showMenu();
+      } else if (button.dataset.group) {
+        currentGroup = button.dataset.group;
+        setClock(false, 'Browsing actions');
+        showMenu();
+        const selected = groups.querySelector('[aria-pressed="true"]');
+        if (selected) selected.focus();
+      } else if (button.dataset.action) {
+        const action = button.dataset.action;
+        if (action === 'Adjust oxygen') inspect('support');
+        else if (running || preference !== null) queueAction(action, running || preference);
+        else {
+          pendingAction = action;
+          openPanel('resume', action, '<div class="enc-dialog-content"><p>Resume the simulation to start this action?</p><div class="enc-dialog-buttons"><button class="enc-button" type="button" data-resume="false">Stay paused</button><button class="enc-button" type="button" data-resume="false" data-save>Always stay paused</button><button class="enc-button enc-primary" type="button" data-resume="true">Resume</button><button class="enc-button" type="button" data-resume="true" data-save>Always resume</button></div></div>');
+        }
+      } else if (button.dataset.resume !== undefined) {
+        const resume = button.dataset.resume === 'true';
+        if (button.hasAttribute('data-save')) preference = resume;
+        dialog.close();
+        queueAction(pendingAction, resume);
+      } else if (button.dataset.open) {
+        inspect(button.dataset.open);
+      } else if (button.matches('[data-apply-oxygen]')) {
+        const flow = at('[data-oxygen-flow]');
+        if (!flow.reportValidity()) return;
+        at('[data-support-rate]').textContent = flow.value + ' L/min';
+        at('[data-support-action]').textContent = 'Adjust';
+        dialog.close();
+      } else if (button.matches('[data-stop-oxygen]')) {
+        at('[data-support-rate]').textContent = 'Stopped';
+        at('[data-support-action]').textContent = 'Restart';
+        dialog.close();
+      } else if (button.matches('[data-close]')) {
+        dialog.close();
+      }
+    });
+
+    dialog.addEventListener('close', () => {
+      if (activePanel === 'library' && previousClock) {
+        setClock(previousClock.running, previousClock.reason);
+        previousClock = null;
+      }
+      activePanel = '';
+    });
+
+    content.addEventListener('input', event => {
+      if (!event.target.matches('[data-library-search]')) return;
+      const query = event.target.value.trim().toLowerCase();
+      const samples = [
+        ['Asthma exacerbation · Condition', 'asthma wheezing shortness of breath cough'],
+        ['Albuterol · Medication', 'albuterol salbutamol'],
+        ['Serum iron · Test', 'serum iron anemia'],
+        ['Iron-deficiency anemia · Condition', 'iron anemia fatigue dyspnea'],
+        ['CBC with differential · Test', 'cbc complete blood count']
+      ];
+      const matches = samples.filter(sample => sample[1].includes(query));
+      const results = at('[data-library-results]');
+      results.replaceChildren();
+      (matches.length ? matches.map(sample => sample[0]) : ['No examples match.']).forEach(label => {
+        const row = document.createElement('p');
+        row.textContent = label;
+        results.append(row);
+      });
+    });
+    showMenu();
+  })();
+</script>
