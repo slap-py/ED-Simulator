@@ -14,6 +14,7 @@ Then open the [encounter screen](http://127.0.0.1:4173/encounter-screen.html).
 
 ## Project documents
 
+- [Executor handoff](HANDOFF.md)
 - [Design brief](<ED Encounter Simulator Design Brief.md>)
 - [Diagnosis roster](<ED Encounter Simulator Diagnosis Roster.md>)
 - [Test catalog](<ED Encounter Simulator Test Catalog.md>)
